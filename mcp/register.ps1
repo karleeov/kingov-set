@@ -15,8 +15,8 @@ function Register-McpServers {
     $repoWsl = $null
     $wslHome = $null
     if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
-        $repoWsl = (& wsl.exe -e wslpath -a $Repo 2>$null | Select-Object -First 1)
-        $wslHome = (& wsl.exe -e bash -lc 'printf %s "$HOME"' 2>$null | Select-Object -First 1)
+        $repoWsl = (& wsl.exe -e wslpath -a $Repo 2>$null | Where-Object { $_ -match '^/' } | Select-Object -First 1)
+        $wslHome = (& wsl.exe -e bash -lc 'printf %s "$HOME"' 2>$null | Where-Object { $_ -match '^/' } | Select-Object -First 1)
     }
 
     $claude = Get-Command claude -ErrorAction SilentlyContinue
@@ -84,3 +84,4 @@ function Register-McpServers {
 }
 
 Register-McpServers
+

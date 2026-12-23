@@ -68,11 +68,12 @@ export GPG_TTY="$(tty)"
 
 # ── Aliases ──────────────────────────────────────────────────────────
 alias ls='eza --long --group-directories-first --icons --color=always'
+alias ll='eza --long --group-directories-first --icons --color=always'
+alias la='eza --long --all --group-directories-first --icons --color=always'
 alias cat='bat --style=plain'
-alias grep='rg'
-alias find='fd'
 alias top='btop'
 alias vim='nvim'
+# Use rg/fd directly; keep native grep/find available for scripts and habits.
 alias c='clear'
 alias reload='source ~/.zshrc && echo "ZSH config reloaded!"'
 alias matrix='cmatrix -C cyan --bold'

@@ -1,4 +1,4 @@
-# Windows tool set — consumed by install.ps1 (winget install per id).
+# Windows tool set - consumed by install.ps1 (winget install per id).
 # Hash-guarded: install skips automatically when this file is unchanged.
 Git.Git
 Microsoft.PowerShell
@@ -21,3 +21,4 @@ xpipe-io.xpipe
 AquaSecurity.Trivy
 OpenJS.NodeJS.LTS   # zsc skills (npx vercel-labs/skills needs Node >= 22.20)
 Herdr.Herdr          # pi-herdr-agents subagents run inside Herdr panes
+DEVCOM.JetBrainsMonoNerdFont

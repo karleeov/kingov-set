@@ -1,7 +1,7 @@
-# Microsoft.PowerShell_profile.ps1 — managed by zshconfig repo
+# Microsoft.PowerShell_profile.ps1 - managed by zshconfig repo
 # Mirrors .zshrc aliases. Missing tools are skipped silently (guard pattern).
 
-# ── PSReadLine ────────────────────────────────────────────────────────
+# -- PSReadLine --------------------------------------------------------
 if (Get-Module -ListAvailable PSReadLine) {
     try {
         Set-PSReadLineOption -PredictionSource History -ErrorAction Stop
@@ -32,7 +32,7 @@ if (Get-Module -ListAvailable PSReadLine) {
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 }
 
-# ── Prompt / tool integrations (guarded) ─────────────────────────────
+# -- Prompt / tool integrations (guarded) -----------------------------
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     $starshipInit = &starship init powershell 2>$null | Out-String
     if ($starshipInit.Trim()) { Invoke-Expression $starshipInit }
@@ -45,7 +45,7 @@ if (Get-Command mise -ErrorAction SilentlyContinue) {
     if ($miseInit.Trim()) { Invoke-Expression $miseInit }
 }
 
-# ── Aliases mirroring zsh (guarded) ──────────────────────────────────
+# -- Aliases mirroring zsh (guarded) ----------------------------------
 if ($ezaCommand = Get-Command eza -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1) {
     try {
         # WinGet links can fail with "untrusted mount point"; use the real binary.
@@ -76,7 +76,7 @@ foreach ($pair in @{ grep='rg'; find='fd'; top='btop'; vim='nvim' }.GetEnumerato
 # Default aliases would shadow our git shortcut functions (Alias beats Function)
 Remove-Item Alias:\gc, Alias:\gp, Alias:\gl -Force -ErrorAction SilentlyContinue
 
-# ── Git shortcuts ────────────────────────────────────────────────────
+# -- Git shortcuts ----------------------------------------------------
 function gs  { git status @args }
 function gc  { git commit -m @args }
 function gp  { git push @args }
@@ -84,7 +84,7 @@ function gco { git checkout @args }
 function gl  { git log --graph --oneline --decorate @args }
 function gd  { git diff @args }
 
-# ── Misc ─────────────────────────────────────────────────────────────
+# -- Misc -------------------------------------------------------------
 # PowerShell cannot dot-source into the caller's scope from a function;
 # to reload the profile run:  . $PROFILE
 if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
@@ -93,6 +93,11 @@ if (Get-Command fastfetch -ErrorAction SilentlyContinue) {
     } else {
         function fetch { fastfetch }
     }
+}
+
+function zsc-check {
+    $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+    & "$HOME\zshconfig\bin\zsc.ps1" doctor @args
 }
 
 if (Get-Command git-wt -ErrorAction SilentlyContinue) { Invoke-Expression (& git-wt config shell init powershell | Out-String) }

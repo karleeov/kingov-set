@@ -56,6 +56,16 @@ doctor() {
     && echo "  ok      scoped recon wrapper" \
     || { echo "  MISSING recon wrapper -> zsc deploy"; fail=$((fail+1)); }
 
+  echo "== git identity =="
+  local gname gemail
+  gname="$(git config --global --get user.name 2>/dev/null || true)"
+  gemail="$(git config --global --get user.email 2>/dev/null || true)"
+  if [[ -n $gname && -n $gemail ]]; then echo "  ok      $gname <$gemail>"
+  else
+    [[ -z $gname ]] && { echo "  MISSING git user.name   -> git config --global user.name ..."; fail=$((fail+1)); }
+    [[ -z $gemail ]] && { echo "  MISSING git user.email   -> git config --global user.email ..."; fail=$((fail+1)); }
+  fi
+
   echo "== pentest toolkit (optional - zsc pentest) =="
   local pt=0
   for c in go pdtm subfinder shuffledns dnsx naabu httpx katana urlfinder nuclei massdns caido trivy \
@@ -285,3 +295,4 @@ case "$cmd" in
   help|-h|--help) usage ;;
   *) usage; exit 1 ;;
 esac
+

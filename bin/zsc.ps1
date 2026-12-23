@@ -151,11 +151,20 @@ function Cmd-Doctor {
     if (Test-Path "$env:USERPROFILE\.agents\skills\chef-knife-roll\SKILL.md") { Write-Host '  ok      shared chef-knife-roll skill' }
     else { Write-Host '  MISSING shared chef-knife-roll skill   -> zsc deploy' -ForegroundColor Yellow; $fail++ }
 
+    Write-Host '== Git identity =='
+    $gitName = (& git config --global --get user.name 2>$null)
+    $gitEmail = (& git config --global --get user.email 2>$null)
+    if ($gitName -and $gitEmail) { Write-Host "  ok      $gitName <$gitEmail>" }
+    else {
+        if (-not $gitName) { Write-Host '  MISSING git user.name   -> git config --global user.name "Your Name"' -ForegroundColor Yellow; $fail++ }
+        if (-not $gitEmail) { Write-Host '  MISSING git user.email   -> git config --global user.email "you@example.com"' -ForegroundColor Yellow; $fail++ }
+    }
+
     Write-Host '== WSL =='
     $w = Get-Wsl
     switch ($w.State) {
-        'broken' { Write-Host '  broken  -> elevated: Add-AppxPackage ...\Temp\wsl.msixbundle ; wsl --shutdown' -ForegroundColor Red; $fail++ }
-        'empty'  { Write-Host '  no distro  -> elevated: wsl --install -d Ubuntu' -ForegroundColor Yellow }
+        'broken' { Write-Host '  broken  -> reboot if pending, then from elevated PowerShell: wsl --install --no-distribution' -ForegroundColor Red; $fail++ }
+        'empty'  { Write-Host '  no distro  -> elevated: wsl --install -d Ubuntu' -ForegroundColor Yellow; $fail++ }
         default {
             $d = $w.Distributions[0]
             Write-Host ("  distro  {0}" -f $d)
@@ -528,3 +537,5 @@ switch ($Command) {
     'doctor' { Cmd-Doctor }
     default  { Show-Usage; if ($Command -ne 'help') { exit 1 } }
 }
+
+

@@ -1,13 +1,14 @@
-# ~/.config/mise/config.toml — managed by zshconfig. Global tool versions,
+# ~/.config/mise/config.toml - managed by zshconfig. Global tool versions,
 # installed automatically by mise on first shell start (both OSes).
 
 [tools]
 node = "lts"
 python = "3.12"
 rust = "stable"
-go = "latest"          # pentest stack: pdtm + ProjectDiscovery build on this
-ghq = "latest"         # repo manager: `ghq get <url>` clones into ~/src
-"ubi:cli/cli" = "latest"   # gh — powers `git open` (gh browse)
+go = "latest"              # pentest stack: pdtm + ProjectDiscovery build on this
+ghq = "latest"             # repo manager: `ghq get <url>` clones into ~/src
+"github:cli/cli" = "latest" # gh - powers `git open` (gh browse)
+uv = "latest"              # fast Python package/project manager
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]   # respect per-project .nvmrc
